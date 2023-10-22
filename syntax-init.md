@@ -1,0 +1,1 @@
+Provides a starting point for the game state and board state, asserting certain facts and relations to be true.
