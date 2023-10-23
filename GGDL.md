@@ -48,6 +48,9 @@ _ ==> cell(?i, ?j) = b
   :- ?p -> mark(?m, ?n) and (?m # ?i or ?n # ?j)
 // The `#` bin-op here indicates the two variables are distinct.
 
+_ ==> cell(?i, ?j) = ?p :-
+  cell(?i, ?j) == ?p and ?p # b
+
 // There are two terminating conditions -- success or a draw.
 terminal :- line(?p)
 terminal :- not open
