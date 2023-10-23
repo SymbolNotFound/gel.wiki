@@ -48,8 +48,8 @@ _ ==> cell(?i, ?j) = b
   :- ?p -> mark(?m, ?n) and (?m # ?i or ?n # ?j)
 // The `#` bin-op here indicates the two variables are distinct.
 
-_ ==> cell(?i, ?j) = ?p :-
-  cell(?i, ?j) == ?p and ?p # b
+_ ==> cell(?i, ?j) = ?p
+  :- cell(?i, ?j) == ?p and ?p # b
 
 // There are two terminating conditions -- success or a draw.
 terminal :- line(?p)
@@ -77,10 +77,8 @@ column(?k, ?p) :-
 
 // Diagonals have two possible forms, we can use multiple rule
 // definitions to implicitly define it as one or the other.
-diagonal(?p) :-
-  cell(1, 1) == ?p and cell(2, 2) == ?p and cell(3, 3) == ?p
-diagonal(?p) :-
-  cell(1, 3) == ?p and cell(2, 2) == ?p and cell(3, 1) == ?p
+diagonal(?p) :- cell(1, 1) == ?p and cell(2, 2) == ?p and cell(3, 3) == ?p
+diagonal(?p) :- cell(1, 3) == ?p and cell(2, 2) == ?p and cell(3, 1) == ?p
 
 // A line is either a row, a column or a diagonal.
 line(?p) :- row(?m, ?p)
