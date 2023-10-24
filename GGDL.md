@@ -43,16 +43,21 @@ init cell(?row, ?col) := b
 
 // Consequences of persistence do not depend on a player's move,
 // but relations can depend on any player move still recorded in
-// the knowledge base, or in their negation as shown here.
-_ ==> cell(?i, ?j) = b
-  :- ?p -> mark(?m, ?n) and (?m # ?i or ?n # ?j)
-// The `#` bin-op here indicates the two variables are distinct.
+// the knowledge base, or in their distinctions (as shown below).
 
-_ ==> cell(?i, ?j) = ?p
-  :- cell(?i, ?j) == ?p and ?p # b
+// The `P <:- Q` operator is shorthand for `_ ==> P :- Q`, an
+// effect without player action.  Typically this is for upkeep
+// needed when transitioning the turn.
+// The `#` bin-op here indicates the two terms are distinct in the
+// GDL sense, akin to syntactically distinct or distinct after all
+// α-conversions of the current parameters.
+cell(?i, ?j) = ?p
+  <:- cell(?i, ?j) == ?p and ?p # b
+cell(?i, ?j) = b
+  <:- ?p -> mark(?m, ?n) and (?m # ?i or ?n # ?j)
 
 // There are two terminating conditions -- success or a draw.
-terminal :- line(?p)
+terminal :- role(?p) and line(?p)
 terminal :- not open
 
 open :- exists ( cell(?m, ?n) == b )
