@@ -1,5 +1,5 @@
-GGDL is an extension of [GDL](https://en.wikipedia.org/wiki/Game_Description_Language),
-if unfamiliar with that topic, the [Stanford book on General Game Playing](http://logic.stanford.edu/ggp/stanford/index.php)
+GGDL is an extension of [GDL](https://en.wikipedia.org/wiki/Game_Description_Language).
+ If unfamiliar with that topic, the [Stanford book on General Game Playing](http://logic.stanford.edu/ggp/stanford/index.php)
 is an excellent resource.
 
 The following is an example of valid GGDL for a simple game, Tic-Tac-Toe:
