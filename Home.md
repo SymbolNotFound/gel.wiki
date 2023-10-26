@@ -1,4 +1,4 @@
-GGDL is a language and runtime semantics for describing games and generating client and server implementations for any game describable by the language, ranging from combinatorial games like Tic Tac Toe and Go, games of indeterminacy with dice and cards, and games of epistemology like quizzes and crosswords.
+GGDL is a language and runtime semantics for describing games and generating client and server implementations for any game describable by the language, ranging from combinatorial games like Tic Tac Toe and Go, to games of indeterminacy with dice and cards, and even games of epistemology like quizzes and crosswords.
 
 GGDL is an extension of [GDL](https://en.wikipedia.org/wiki/Game_Description_Language). If you are unfamiliar with that topic, the [Stanford book on General Game Playing](http://logic.stanford.edu/ggp/stanford/index.php) is an excellent resource.
 
