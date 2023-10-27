@@ -90,8 +90,8 @@ diagonal(?p) :- cell(1, 1) == ?p and cell(2, 2) == ?p and cell(3, 3) == ?p
 diagonal(?p) :- cell(1, 3) == ?p and cell(2, 2) == ?p and cell(3, 1) == ?p
 
 // A line is either a row, a column or a diagonal.
-line(?p) :- row(?m, ?p)
-line(?p) :- column(?n, ?p)
+line(?p) :- index(?m) and row(?m, ?p)
+line(?p) :- index(?n) and column(?n, ?p)
 line(?p) :- diagonal(?p)
 
 // The game is a draw if neither player has made a line.
