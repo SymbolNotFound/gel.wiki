@@ -7,3 +7,35 @@ While making GGDL a superset of GDL, I also noticed that the player responses an
 So, when defining the syntax, it is important to call out which parts are core GDL, which parts are extensions of that language, and which parts influence the construction of a custom move-accepting parser.  And, because GDL is powerful enough to define a broad set of game rules as it is, the language used when conveying the game rules can be interpreted with only GDL syntax and a small runtime library, provided here as a typescript imlplementation.
 
 ...
+
+
+
+## Keywords
+
+### _init_
+
+Provides a starting point for the game state and board state, asserting certain facts and relations to be true.
+
+```
+init GroundObjectIsTrue
+```
+
+An initial atomic value is the simplest init statement.  These facts evaluate to true and persist until a `next` statement including `~` is encountered.
+
+Init statements can be combined with the ^ operator to set up parameters at the game's scope, defining its type and default values.  The preceding comment can be extracted for documenting this parameter in clients as well.
+
+```
+// Size, both width and height, of the board.
+init ^ BoardSize :: int default 3
+```
+
+Multiple init statements can be combined in wrapping parentheses:
+
+```
+init (
+  Cell(?i:index, ?j:index) := blank
+  BoardControl := x
+)
+```
+
+Here, `index` is a type that has elsewhere been defined as 1 or 2 or 3.  Internally, a cell\2 instance of size 9 is created.  Its inferred type is the only type `blank` is a member of, defined as a base relation it has only three values.  An interpreter could define a state representation that can be compactly defined in range $` 3^9 `$ within a well-defined ordering.  This ordering depends only on the semantic structure of the game and depends on the syntactic ordering only in the case of custom type definitions.
