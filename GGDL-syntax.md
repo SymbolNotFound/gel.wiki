@@ -20,13 +20,13 @@ Provides a starting point for the game state and board state, asserting certain 
 init GroundObjectIsTrue
 ```
 
-An initial atomic value is the simplest init statement.  These facts evaluate to true and persist until a `next` statement including `~` is encountered.
+An initial atomic value is the simplest init statement.  These facts evaluate to true and persist until they are negated.
 
-Init statements can be combined with the ^ operator to set up parameters at the game's scope, defining its type and default values.  The preceding comment can be extracted for documenting this parameter in clients as well.
+Init statements can be combined with the `^` operator to set up parameters at the game's scope, defining its type and default values.  The preceding comment can be extracted for documenting this parameter in clients as well.
 
 ```
 // Size, both width and height, of the board.
-init ^ BoardSize :: int default 3
+init ^ BoardSize :: int >= 3 <= 20 default 3
 ```
 
 Multiple init statements can be combined in wrapping parentheses:
@@ -38,4 +38,4 @@ init (
 )
 ```
 
-Here, `index` is a type that has elsewhere been defined as 1 or 2 or 3.  Internally, a cell\2 instance of size 9 is created.  Its inferred type is the only type `blank` is a member of, defined as a base relation it has only three values.  An interpreter could define a state representation that can be compactly defined in range $` 3^9 `$ within a well-defined ordering.  This ordering depends only on the semantic structure of the game and depends on the syntactic ordering only in the case of custom type definitions.
+Here, `index` is a type that has elsewhere been defined as between 1 and BoardSize.  Internally, a Cell\2 instance of size $` BoardSize^2 `$ is created.  Its inferred type is the only type `blank` is a member of (i.e., marking), defined as a base relation it has only three values (itself and the two roles).  An interpreter could define a state representation that can be compactly defined in range $` 3^(BoardSize^2) `$ within a well-defined ordering.  This ordering depends primarily on the semantic structure of the game -- it depends on the syntactic ordering only in the case of custom type definitions such as index and marking.
